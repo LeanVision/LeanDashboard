@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Lean Vision + Lean Retail palette (default: dark background)
+     - Fondo principal: #374151
+     - Texto base: #F9FAFB
+     - Neutro complementario: #E5E7EB
+     - Azul petróleo (accent): #2563EB
+     - Verde esmeralda (lean retail): #059669
+  */
+  --background: #374151;
+  --foreground: #f9fafb;
+  --card: #2f3640;
+  --card-foreground: #f9fafb;
+  --popover: #2b3138;
+  --popover-foreground: #f9fafb;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e7eb;
+  --secondary-foreground: #374151;
+  --muted: #e5e7eb;
+  --muted-foreground: #374151;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #3b444b;
+  --input: #3b444b;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #059669;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #fb923c;
+  --radius: 0.625rem;
+  --sidebar: #2b3138;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5e7eb;
+  --sidebar-accent-foreground: #374151;
+  --sidebar-border: #3b444b;
+  --sidebar-ring: #2563eb;
+  --lean-blue: #2563eb;
+  --lean-green: #059669;
+}
+
+.light {
+  /* Light variant (optional) */
+  --background: #f9fafb;
+  --foreground: #374151;
+  --card: #ffffff;
+  --card-foreground: #374151;
+  --popover: #ffffff;
+  --popover-foreground: #374151;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e7eb;
+  --secondary-foreground: #374151;
+  --muted: #e5e7eb;
+  --muted-foreground: #374151;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #059669;
+  --success-foreground: #ffffff;
+  --border: #e6e9eb;
+  --input: #f3f4f6;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #059669;
+  --lean-blue: #2563eb;
+  --lean-green: #059669;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Dark mode gradient backgrounds */
+.dark .bg-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-from) 0%,
+    var(--gradient-via) 50%,
+    var(--gradient-to) 100%
+  );
+}
+
+.dark .bg-gradient-dark-subtle {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-from) 0%,
+    var(--gradient-via) 100%
+  );
+}
+
+.dark .bg-gradient-dark-radial {
+  background: radial-gradient(
+    ellipse at top,
+    var(--gradient-via) 0%,
+    var(--gradient-from) 70%
+  );
+}
+
+.dark .bg-gradient-card {
+  background: linear-gradient(
+    145deg,
+    oklch(0.18 0.008 260) 0%,
+    oklch(0.15 0.005 260) 100%
+  );
+}
+
+.dark .bg-gradient-card-hover {
+  background: linear-gradient(
+    145deg,
+    oklch(0.2 0.01 255) 0%,
+    oklch(0.17 0.008 260) 100%
+  );
+}
+
+/* Glow effects for dark mode */
+.dark .glow-sm {
+  box-shadow: 0 0 15px -3px oklch(0.5 0.15 250 / 0.15);
+}
+
+.dark .glow-md {
+  box-shadow: 0 0 25px -5px oklch(0.5 0.15 250 / 0.2);
+}
+
+.dark .glow-lg {
+  box-shadow: 0 0 35px -5px oklch(0.5 0.15 250 / 0.25);
+}
+
+/* Border glow for dark mode */
+.dark .border-glow {
+  border-color: oklch(0.35 0.03 260);
+  box-shadow: 0 0 0 1px oklch(0.3 0.02 260 / 0.5);
+}
+
+/* Text gradient for headings in dark mode */
+.dark .text-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.95 0 0) 0%,
+    oklch(0.75 0.05 250) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Frosted glass effect */
+.dark .glass {
+  background: oklch(0.16 0.008 260 / 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.3 0.01 260 / 0.5);
+}
+
+/* Subtle noise texture overlay */
+.dark .noise {
+  position: relative;
+}
+
+.dark .noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  pointer-events: none;
+  border-radius: inherit;
+}
